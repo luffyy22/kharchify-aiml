@@ -1,0 +1,1023 @@
+{
+  "performance": {
+    "status": "ok",
+    "period": {
+      "start": "2026-10-21",
+      "end": "2026-11-17",
+      "trading_days": 28
+    },
+    "totals": {
+      "units": 2192,
+      "revenue": 300345.0,
+      "items_sold": 129,
+      "items_on_menu": 130
+    },
+    "top_items_by_units": [
+      {
+        "item_id": "tandoori_roti",
+        "name": "Tandoori Roti",
+        "category_id": "bread",
+        "units": 92,
+        "revenue": 2300.0,
+        "revenue_share": 0.0077,
+        "revenue_rank": 30,
+        "units_rank": 1,
+        "abc_class": "A",
+        "days_sold": 19,
+        "avg_units_per_selling_day": 4.84,
+        "unit_price": 25.0,
+        "price_tier": "budget",
+        "price_based_quadrant": "plowhorse",
+        "trend": {
+          "direction": "rising",
+          "units_recent": 35.0,
+          "units_previous": 13.0,
+          "change_pct": 169.2,
+          "z": 3.18
+        }
+      },
+      {
+        "item_id": "butter_naan",
+        "name": "Butter Naan",
+        "category_id": "bread",
+        "units": 81,
+        "revenue": 4050.0,
+        "revenue_share": 0.0135,
+        "revenue_rank": 16,
+        "units_rank": 2,
+        "abc_class": "A",
+        "days_sold": 17,
+        "avg_units_per_selling_day": 4.76,
+        "unit_price": 50.0,
+        "price_tier": "mid",
+        "price_based_quadrant": "plowhorse",
+        "trend": {
+          "direction": "falling",
+          "units_recent": 4.0,
+          "units_previous": 25.0,
+          "change_pct": -84.0,
+          "z": -3.9
+        }
+      },
+      {
+        "item_id": "garlic_naan",
+        "name": "Garlic Naan",
+        "category_id": "bread",
+        "units": 71,
+        "revenue": 4260.0,
+        "revenue_share": 0.0142,
+        "revenue_rank": 15,
+        "units_rank": 3,
+        "abc_class": "A",
+        "days_sold": 20,
+        "avg_units_per_selling_day": 3.55,
+        "unit_price": 60.0,
+        "price_tier": "mid",
+        "price_based_quadrant": "star",
+        "trend": {
+          "direction": "stable",
+          "units_recent": 14.0,
+          "units_previous": 19.0,
+          "change_pct": -26.3,
+          "z": -0.87
+        }
+      },
+      {
+        "item_id": "masala_chai",
+        "name": "Masala Chai",
+        "category_id": "beverage",
+        "units": 68,
+        "revenue": 2040.0,
+        "revenue_share": 0.0068,
+        "revenue_rank": 40,
+        "units_rank": 4,
+        "abc_class": "A",
+        "days_sold": 20,
+        "avg_units_per_selling_day": 3.4,
+        "unit_price": 30.0,
+        "price_tier": "budget",
+        "price_based_quadrant": "plowhorse",
+        "trend": {
+          "direction": "stable",
+          "units_recent": 21.0,
+          "units_previous": 20.0,
+          "change_pct": 5.0,
+          "z": 0.16
+        }
+      },
+      {
+        "item_id": "sweet_lassi",
+        "name": "Sweet Lassi",
+        "category_id": "beverage",
+        "units": 68,
+        "revenue": 5440.0,
+        "revenue_share": 0.0181,
+        "revenue_rank": 12,
+        "units_rank": 4,
+        "abc_class": "A",
+        "days_sold": 20,
+        "avg_units_per_selling_day": 3.4,
+        "unit_price": 80.0,
+        "price_tier": "mid",
+        "price_based_quadrant": "star",
+        "trend": {
+          "direction": "stable",
+          "units_recent": 17.0,
+          "units_previous": 23.0,
+          "change_pct": -26.1,
+          "z": -0.95
+        }
+      },
+      {
+        "item_id": "dal_makhani",
+        "name": "Dal Makhani",
+        "category_id": "main_course",
+        "units": 65,
+        "revenue": 13650.0,
+        "revenue_share": 0.0454,
+        "revenue_rank": 4,
+        "units_rank": 6,
+        "abc_class": "A",
+        "days_sold": 20,
+        "avg_units_per_selling_day": 3.25,
+        "unit_price": 210.0,
+        "price_tier": "mid",
+        "price_based_quadrant": "plowhorse",
+        "trend": {
+          "direction": "stable",
+          "units_recent": 14.0,
+          "units_previous": 22.0,
+          "change_pct": -36.4,
+          "z": -1.33
+        }
+      },
+      {
+        "item_id": "veg_biryani",
+        "name": "Veg Biryani",
+        "category_id": "rice",
+        "units": 64,
+        "revenue": 14720.0,
+        "revenue_share": 0.049,
+        "revenue_rank": 2,
+        "units_rank": 7,
+        "abc_class": "A",
+        "days_sold": 20,
+        "avg_units_per_selling_day": 3.2,
+        "unit_price": 230.0,
+        "price_tier": "premium",
+        "price_based_quadrant": "star",
+        "trend": {
+          "direction": "stable",
+          "units_recent": 21.0,
+          "units_previous": 18.0,
+          "change_pct": 16.7,
+          "z": 0.48
+        }
+      },
+      {
+        "item_id": "paneer_tikka",
+        "name": "Paneer Tikka",
+        "category_id": "starter",
+        "units": 55,
+        "revenue": 12100.0,
+        "revenue_share": 0.0403,
+        "revenue_rank": 7,
+        "units_rank": 8,
+        "abc_class": "A",
+        "days_sold": 19,
+        "avg_units_per_selling_day": 2.89,
+        "unit_price": 220.0,
+        "price_tier": "premium",
+        "price_based_quadrant": "star",
+        "trend": {
+          "direction": "stable",
+          "units_recent": 20.0,
+          "units_previous": 17.0,
+          "change_pct": 17.6,
+          "z": 0.49
+        }
+      },
+      {
+        "item_id": "gulab_jamun",
+        "name": "Gulab Jamun",
+        "category_id": "dessert",
+        "units": 54,
+        "revenue": 4860.0,
+        "revenue_share": 0.0162,
+        "revenue_rank": 14,
+        "units_rank": 9,
+        "abc_class": "A",
+        "days_sold": 18,
+        "avg_units_per_selling_day": 3.0,
+        "unit_price": 90.0,
+        "price_tier": "budget",
+        "price_based_quadrant": "plowhorse",
+        "trend": {
+          "direction": "stable",
+          "units_recent": 13.0,
+          "units_previous": 10.0,
+          "change_pct": 30.0,
+          "z": 0.63
+        }
+      },
+      {
+        "item_id": "butter_chicken",
+        "name": "Butter Chicken",
+        "category_id": "main_course",
+        "units": 51,
+        "revenue": 16320.0,
+        "revenue_share": 0.0543,
+        "revenue_rank": 1,
+        "units_rank": 10,
+        "abc_class": "A",
+        "days_sold": 23,
+        "avg_units_per_selling_day": 2.22,
+        "unit_price": 320.0,
+        "price_tier": "premium",
+        "price_based_quadrant": "star",
+        "trend": {
+          "direction": "stable",
+          "units_recent": 9.0,
+          "units_previous": 18.0,
+          "change_pct": -50.0,
+          "z": -1.73
+        }
+      }
+    ],
+    "top_items_by_revenue": [
+      {
+        "item_id": "butter_chicken",
+        "name": "Butter Chicken",
+        "category_id": "main_course",
+        "units": 51,
+        "revenue": 16320.0,
+        "revenue_share": 0.0543,
+        "revenue_rank": 1,
+        "units_rank": 10,
+        "abc_class": "A",
+        "days_sold": 23,
+        "avg_units_per_selling_day": 2.22,
+        "unit_price": 320.0,
+        "price_tier": "premium",
+        "price_based_quadrant": "star",
+        "trend": {
+          "direction": "stable",
+          "units_recent": 9.0,
+          "units_previous": 18.0,
+          "change_pct": -50.0,
+          "z": -1.73
+        }
+      },
+      {
+        "item_id": "veg_biryani",
+        "name": "Veg Biryani",
+        "category_id": "rice",
+        "units": 64,
+        "revenue": 14720.0,
+        "revenue_share": 0.049,
+        "revenue_rank": 2,
+        "units_rank": 7,
+        "abc_class": "A",
+        "days_sold": 20,
+        "avg_units_per_selling_day": 3.2,
+        "unit_price": 230.0,
+        "price_tier": "premium",
+        "price_based_quadrant": "star",
+        "trend": {
+          "direction": "stable",
+          "units_recent": 21.0,
+          "units_previous": 18.0,
+          "change_pct": 16.7,
+          "z": 0.48
+        }
+      },
+      {
+        "item_id": "chicken_biryani",
+        "name": "Chicken Biryani",
+        "category_id": "rice",
+        "units": 49,
+        "revenue": 14210.0,
+        "revenue_share": 0.0473,
+        "revenue_rank": 3,
+        "units_rank": 12,
+        "abc_class": "A",
+        "days_sold": 23,
+        "avg_units_per_selling_day": 2.13,
+        "unit_price": 290.0,
+        "price_tier": "premium",
+        "price_based_quadrant": "star",
+        "trend": {
+          "direction": "stable",
+          "units_recent": 15.0,
+          "units_previous": 10.0,
+          "change_pct": 50.0,
+          "z": 1.0
+        }
+      },
+      {
+        "item_id": "dal_makhani",
+        "name": "Dal Makhani",
+        "category_id": "main_course",
+        "units": 65,
+        "revenue": 13650.0,
+        "revenue_share": 0.0454,
+        "revenue_rank": 4,
+        "units_rank": 6,
+        "abc_class": "A",
+        "days_sold": 20,
+        "avg_units_per_selling_day": 3.25,
+        "unit_price": 210.0,
+        "price_tier": "mid",
+        "price_based_quadrant": "plowhorse",
+        "trend": {
+          "direction": "stable",
+          "units_recent": 14.0,
+          "units_previous": 22.0,
+          "change_pct": -36.4,
+          "z": -1.33
+        }
+      },
+      {
+        "item_id": "kadai_paneer",
+        "name": "Kadai Paneer",
+        "category_id": "main_course",
+        "units": 51,
+        "revenue": 12750.0,
+        "revenue_share": 0.0425,
+        "revenue_rank": 5,
+        "units_rank": 10,
+        "abc_class": "A",
+        "days_sold": 20,
+        "avg_units_per_selling_day": 2.55,
+        "unit_price": 250.0,
+        "price_tier": "mid",
+        "price_based_quadrant": "star",
+        "trend": {
+          "direction": "stable",
+          "units_recent": 10.0,
+          "units_previous": 15.0,
+          "change_pct": -33.3,
+          "z": -1.0
+        }
+      },
+      {
+        "item_id": "paneer_butter_masala",
+        "name": "Paneer Butter Masala",
+        "category_id": "main_course",
+        "units": 47,
+        "revenue": 12220.0,
+        "revenue_share": 0.0407,
+        "revenue_rank": 6,
+        "units_rank": 15,
+        "abc_class": "A",
+        "days_sold": 16,
+        "avg_units_per_selling_day": 2.94,
+        "unit_price": 260.0,
+        "price_tier": "mid",
+        "price_based_quadrant": "star",
+        "trend": {
+          "direction": "stable",
+          "units_recent": 10.0,
+          "units_previous": 16.0,
+          "change_pct": -37.5,
+          "z": -1.18
+        }
+      },
+      {
+        "item_id": "paneer_tikka",
+        "name": "Paneer Tikka",
+        "category_id": "starter",
+        "units": 55,
+        "revenue": 12100.0,
+        "revenue_share": 0.0403,
+        "revenue_rank": 7,
+        "units_rank": 8,
+        "abc_class": "A",
+        "days_sold": 19,
+        "avg_units_per_selling_day": 2.89,
+        "unit_price": 220.0,
+        "price_tier": "premium",
+        "price_based_quadrant": "star",
+        "trend": {
+          "direction": "stable",
+          "units_recent": 20.0,
+          "units_previous": 17.0,
+          "change_pct": 17.6,
+          "z": 0.49
+        }
+      },
+      {
+        "item_id": "chilli_paneer",
+        "name": "Chilli Paneer",
+        "category_id": "starter",
+        "units": 44,
+        "revenue": 9240.0,
+        "revenue_share": 0.0308,
+        "revenue_rank": 8,
+        "units_rank": 18,
+        "abc_class": "A",
+        "days_sold": 19,
+        "avg_units_per_selling_day": 2.32,
+        "unit_price": 210.0,
+        "price_tier": "premium",
+        "price_based_quadrant": "star",
+        "trend": {
+          "direction": "stable",
+          "units_recent": 12.0,
+          "units_previous": 7.0,
+          "change_pct": 71.4,
+          "z": 1.15
+        }
+      },
+      {
+        "item_id": "dal_tadka",
+        "name": "Dal Tadka",
+        "category_id": "main_course",
+        "units": 42,
+        "revenue": 7140.0,
+        "revenue_share": 0.0238,
+        "revenue_rank": 9,
+        "units_rank": 19,
+        "abc_class": "A",
+        "days_sold": 20,
+        "avg_units_per_selling_day": 2.1,
+        "unit_price": 170.0,
+        "price_tier": "budget",
+        "price_based_quadrant": "plowhorse",
+        "trend": {
+          "direction": "stable",
+          "units_recent": 12.0,
+          "units_previous": 7.0,
+          "change_pct": 71.4,
+          "z": 1.15
+        }
+      },
+      {
+        "item_id": "jeera_rice",
+        "name": "Jeera Rice",
+        "category_id": "rice",
+        "units": 47,
+        "revenue": 5640.0,
+        "revenue_share": 0.0188,
+        "revenue_rank": 10,
+        "units_rank": 15,
+        "abc_class": "A",
+        "days_sold": 17,
+        "avg_units_per_selling_day": 2.76,
+        "unit_price": 120.0,
+        "price_tier": "budget",
+        "price_based_quadrant": "plowhorse",
+        "trend": {
+          "direction": "stable",
+          "units_recent": 8.0,
+          "units_previous": 11.0,
+          "change_pct": -27.3,
+          "z": -0.69
+        }
+      }
+    ],
+    "bottom_items_by_revenue": [
+      {
+        "item_id": "mineral_water",
+        "name": "Mineral Water",
+        "category_id": "beverage",
+        "units": 4,
+        "revenue": 80.0,
+        "revenue_share": 0.0003,
+        "revenue_rank": 129,
+        "units_rank": 115,
+        "abc_class": "C",
+        "days_sold": 4,
+        "avg_units_per_selling_day": 1.0,
+        "unit_price": 20.0,
+        "price_tier": "budget",
+        "price_based_quadrant": "dog",
+        "trend": {
+          "direction": "insufficient_data",
+          "units_recent": 1.0,
+          "units_previous": 0.0
+        }
+      },
+      {
+        "item_id": "cutting_chai",
+        "name": "Cutting Chai",
+        "category_id": "beverage",
+        "units": 5,
+        "revenue": 100.0,
+        "revenue_share": 0.0003,
+        "revenue_rank": 128,
+        "units_rank": 106,
+        "abc_class": "C",
+        "days_sold": 3,
+        "avg_units_per_selling_day": 1.67,
+        "unit_price": 20.0,
+        "price_tier": "budget",
+        "price_based_quadrant": "dog",
+        "trend": {
+          "direction": "insufficient_data",
+          "units_recent": 2.0,
+          "units_previous": 2.0
+        }
+      },
+      {
+        "item_id": "gajar_halwa",
+        "name": "Gajar Halwa",
+        "category_id": "dessert",
+        "units": 1,
+        "revenue": 110.0,
+        "revenue_share": 0.0004,
+        "revenue_rank": 127,
+        "units_rank": 128,
+        "abc_class": "C",
+        "days_sold": 1,
+        "avg_units_per_selling_day": 1.0,
+        "unit_price": 110.0,
+        "price_tier": "mid",
+        "price_based_quadrant": "dog",
+        "trend": {
+          "direction": "insufficient_data"
+        }
+      },
+      {
+        "item_id": "green_tea",
+        "name": "Green Tea",
+        "category_id": "beverage",
+        "units": 4,
+        "revenue": 200.0,
+        "revenue_share": 0.0007,
+        "revenue_rank": 126,
+        "units_rank": 115,
+        "abc_class": "C",
+        "days_sold": 4,
+        "avg_units_per_selling_day": 1.0,
+        "unit_price": 50.0,
+        "price_tier": "budget",
+        "price_based_quadrant": "dog",
+        "trend": {
+          "direction": "insufficient_data",
+          "units_recent": 2.0,
+          "units_previous": 2.0
+        }
+      },
+      {
+        "item_id": "filter_coffee",
+        "name": "Filter Coffee",
+        "category_id": "beverage",
+        "units": 4,
+        "revenue": 200.0,
+        "revenue_share": 0.0007,
+        "revenue_rank": 125,
+        "units_rank": 115,
+        "abc_class": "C",
+        "days_sold": 3,
+        "avg_units_per_selling_day": 1.33,
+        "unit_price": 50.0,
+        "price_tier": "budget",
+        "price_based_quadrant": "dog",
+        "trend": {
+          "direction": "insufficient_data",
+          "units_recent": 3.0,
+          "units_previous": 0.0
+        }
+      },
+      {
+        "item_id": "whole_wheat_roti",
+        "name": "Whole Wheat Roti",
+        "category_id": "bread",
+        "units": 15,
+        "revenue": 300.0,
+        "revenue_share": 0.001,
+        "revenue_rank": 124,
+        "units_rank": 39,
+        "abc_class": "C",
+        "days_sold": 5,
+        "avg_units_per_selling_day": 3.0,
+        "unit_price": 20.0,
+        "price_tier": "budget",
+        "price_based_quadrant": "dog",
+        "trend": {
+          "direction": "insufficient_data",
+          "units_recent": 0.0,
+          "units_previous": 4.0
+        }
+      },
+      {
+        "item_id": "masala_papad",
+        "name": "Masala Papad",
+        "category_id": "starter",
+        "units": 6,
+        "revenue": 300.0,
+        "revenue_share": 0.001,
+        "revenue_rank": 123,
+        "units_rank": 100,
+        "abc_class": "C",
+        "days_sold": 3,
+        "avg_units_per_selling_day": 2.0,
+        "unit_price": 50.0,
+        "price_tier": "budget",
+        "price_based_quadrant": "dog",
+        "trend": {
+          "direction": "insufficient_data",
+          "units_recent": 0.0,
+          "units_previous": 2.0
+        }
+      },
+      {
+        "item_id": "mango_lassi",
+        "name": "Mango Lassi",
+        "category_id": "beverage",
+        "units": 3,
+        "revenue": 300.0,
+        "revenue_share": 0.001,
+        "revenue_rank": 122,
+        "units_rank": 121,
+        "abc_class": "C",
+        "days_sold": 3,
+        "avg_units_per_selling_day": 1.0,
+        "unit_price": 100.0,
+        "price_tier": "premium",
+        "price_based_quadrant": "puzzle",
+        "trend": {
+          "direction": "insufficient_data",
+          "units_recent": 1.0,
+          "units_previous": 1.0
+        }
+      },
+      {
+        "item_id": "kadai_chicken",
+        "name": "Kadai Chicken",
+        "category_id": "main_course",
+        "units": 1,
+        "revenue": 310.0,
+        "revenue_share": 0.001,
+        "revenue_rank": 121,
+        "units_rank": 128,
+        "abc_class": "C",
+        "days_sold": 1,
+        "avg_units_per_selling_day": 1.0,
+        "unit_price": 310.0,
+        "price_tier": "premium",
+        "price_based_quadrant": "puzzle",
+        "trend": {
+          "direction": "insufficient_data",
+          "units_recent": 0.0,
+          "units_previous": 1.0
+        }
+      },
+      {
+        "item_id": "rumali_roti",
+        "name": "Rumali Roti",
+        "category_id": "bread",
+        "units": 9,
+        "revenue": 315.0,
+        "revenue_share": 0.001,
+        "revenue_rank": 120,
+        "units_rank": 73,
+        "abc_class": "C",
+        "days_sold": 4,
+        "avg_units_per_selling_day": 2.25,
+        "unit_price": 35.0,
+        "price_tier": "budget",
+        "price_based_quadrant": "dog",
+        "trend": {
+          "direction": "insufficient_data",
+          "units_recent": 6.0,
+          "units_previous": 0.0
+        }
+      }
+    ],
+    "categories": [
+      {
+        "category_id": "main_course",
+        "units": 420,
+        "revenue": 102840.0,
+        "revenue_share": 0.3424,
+        "units_share": 0.1916,
+        "items_sold": 25,
+        "items_on_menu": 25,
+        "avg_unit_price": 250.2
+      },
+      {
+        "category_id": "rice",
+        "units": 314,
+        "revenue": 63700.0,
+        "revenue_share": 0.2121,
+        "units_share": 0.1432,
+        "items_sold": 20,
+        "items_on_menu": 20,
+        "avg_unit_price": 197.5
+      },
+      {
+        "category_id": "starter",
+        "units": 301,
+        "revenue": 50710.0,
+        "revenue_share": 0.1688,
+        "units_share": 0.1373,
+        "items_sold": 24,
+        "items_on_menu": 25,
+        "avg_unit_price": 171.04
+      },
+      {
+        "category_id": "dessert",
+        "units": 254,
+        "revenue": 28660.0,
+        "revenue_share": 0.0954,
+        "units_share": 0.1159,
+        "items_sold": 20,
+        "items_on_menu": 20,
+        "avg_unit_price": 117.5
+      },
+      {
+        "category_id": "beverage",
+        "units": 411,
+        "revenue": 27810.0,
+        "revenue_share": 0.0926,
+        "units_share": 0.1875,
+        "items_sold": 20,
+        "items_on_menu": 20,
+        "avg_unit_price": 69.5
+      },
+      {
+        "category_id": "bread",
+        "units": 492,
+        "revenue": 26625.0,
+        "revenue_share": 0.0886,
+        "units_share": 0.2245,
+        "items_sold": 20,
+        "items_on_menu": 20,
+        "avg_unit_price": 59.0
+      }
+    ],
+    "abc_summary": {
+      "A": 57,
+      "B": 38,
+      "C": 34
+    },
+    "no_sales_in_period": [
+      {
+        "item_id": "chicken_tikka",
+        "name": "Chicken Tikka",
+        "category_id": "starter"
+      }
+    ],
+    "rising": [
+      {
+        "item_id": "tandoori_roti",
+        "name": "Tandoori Roti",
+        "category_id": "bread",
+        "units": 92,
+        "revenue": 2300.0,
+        "revenue_share": 0.0077,
+        "revenue_rank": 30,
+        "units_rank": 1,
+        "abc_class": "A",
+        "days_sold": 19,
+        "avg_units_per_selling_day": 4.84,
+        "unit_price": 25.0,
+        "price_tier": "budget",
+        "price_based_quadrant": "plowhorse",
+        "trend": {
+          "direction": "rising",
+          "units_recent": 35.0,
+          "units_previous": 13.0,
+          "change_pct": 169.2,
+          "z": 3.18
+        }
+      },
+      {
+        "item_id": "amritsari_kulcha",
+        "name": "Amritsari Kulcha",
+        "category_id": "bread",
+        "units": 17,
+        "revenue": 1360.0,
+        "revenue_share": 0.0045,
+        "revenue_rank": 67,
+        "units_rank": 32,
+        "abc_class": "B",
+        "days_sold": 6,
+        "avg_units_per_selling_day": 2.83,
+        "unit_price": 80.0,
+        "price_tier": "premium",
+        "price_based_quadrant": "puzzle",
+        "trend": {
+          "direction": "rising",
+          "units_recent": 10.0,
+          "units_previous": 0.0,
+          "change_pct": null,
+          "z": 3.16
+        }
+      }
+    ],
+    "falling": [
+      {
+        "item_id": "butter_naan",
+        "name": "Butter Naan",
+        "category_id": "bread",
+        "units": 81,
+        "revenue": 4050.0,
+        "revenue_share": 0.0135,
+        "revenue_rank": 16,
+        "units_rank": 2,
+        "abc_class": "A",
+        "days_sold": 17,
+        "avg_units_per_selling_day": 4.76,
+        "unit_price": 50.0,
+        "price_tier": "mid",
+        "price_based_quadrant": "plowhorse",
+        "trend": {
+          "direction": "falling",
+          "units_recent": 4.0,
+          "units_previous": 25.0,
+          "change_pct": -84.0,
+          "z": -3.9
+        }
+      },
+      {
+        "item_id": "fresh_orange_juice",
+        "name": "Fresh Orange Juice",
+        "category_id": "beverage",
+        "units": 18,
+        "revenue": 1620.0,
+        "revenue_share": 0.0054,
+        "revenue_rank": 55,
+        "units_rank": 29,
+        "abc_class": "A",
+        "days_sold": 6,
+        "avg_units_per_selling_day": 3.0,
+        "unit_price": 90.0,
+        "price_tier": "premium",
+        "price_based_quadrant": "puzzle",
+        "trend": {
+          "direction": "falling",
+          "units_recent": 0.0,
+          "units_previous": 16.0,
+          "change_pct": -100.0,
+          "z": -4.0
+        }
+      }
+    ],
+    "caveats": [
+      "Quadrants are price-based (popularity vs price within category): item costs are unknown, so this is not a margin analysis.",
+      "Price is read as the unit selling price; tax and discounts are unknown.",
+      "Class A/B/C is by cumulative revenue share (A up to 80%, B up to 95%)."
+    ]
+  },
+  "weekday_pattern": {
+    "status": "ok",
+    "period": {
+      "start": "2026-10-21",
+      "end": "2026-11-17",
+      "trading_days": 28
+    },
+    "weekdays": [
+      {
+        "weekday": "Monday",
+        "avg_units": 72.8,
+        "avg_revenue": 10301.25,
+        "days_observed": 4,
+        "index_vs_average": 0.93
+      },
+      {
+        "weekday": "Tuesday",
+        "avg_units": 65.0,
+        "avg_revenue": 9362.5,
+        "days_observed": 4,
+        "index_vs_average": 0.83
+      },
+      {
+        "weekday": "Wednesday",
+        "avg_units": 70.5,
+        "avg_revenue": 9388.75,
+        "days_observed": 4,
+        "index_vs_average": 0.901
+      },
+      {
+        "weekday": "Thursday",
+        "avg_units": 72.8,
+        "avg_revenue": 10865.0,
+        "days_observed": 4,
+        "index_vs_average": 0.93
+      },
+      {
+        "weekday": "Friday",
+        "avg_units": 68.0,
+        "avg_revenue": 9207.5,
+        "days_observed": 4,
+        "index_vs_average": 0.869
+      },
+      {
+        "weekday": "Saturday",
+        "avg_units": 99.8,
+        "avg_revenue": 12785.0,
+        "days_observed": 4,
+        "index_vs_average": 1.275
+      },
+      {
+        "weekday": "Sunday",
+        "avg_units": 99.2,
+        "avg_revenue": 13176.25,
+        "days_observed": 4,
+        "index_vs_average": 1.267
+      }
+    ],
+    "busiest_weekday": "Saturday",
+    "quietest_weekday": "Tuesday",
+    "overall_avg_daily_units": 78.3,
+    "daily_units_std": 14.8,
+    "caveats": [
+      "Each weekday has only 4-4 observations; treat differences below the day-to-day variation as noise."
+    ]
+  },
+  "forecast_total": {
+    "status": "ok",
+    "level": "total",
+    "target": null,
+    "method": "weekday_mean",
+    "horizon_days": 7,
+    "history": {
+      "first_date": "2026-10-20",
+      "last_date": "2026-11-17",
+      "observed_days": 29
+    },
+    "forecast": [
+      {
+        "date": "2026-11-18",
+        "weekday": "Wednesday",
+        "forecast_units": 70.5,
+        "low": 63.7,
+        "high": 78.1
+      },
+      {
+        "date": "2026-11-19",
+        "weekday": "Thursday",
+        "forecast_units": 72.8,
+        "low": 65.8,
+        "high": 80.6
+      },
+      {
+        "date": "2026-11-20",
+        "weekday": "Friday",
+        "forecast_units": 68.0,
+        "low": 61.5,
+        "high": 75.3
+      },
+      {
+        "date": "2026-11-21",
+        "weekday": "Saturday",
+        "forecast_units": 99.8,
+        "low": 90.2,
+        "high": 110.5
+      },
+      {
+        "date": "2026-11-22",
+        "weekday": "Sunday",
+        "forecast_units": 99.2,
+        "low": 89.7,
+        "high": 109.9
+      },
+      {
+        "date": "2026-11-23",
+        "weekday": "Monday",
+        "forecast_units": 72.8,
+        "low": 65.8,
+        "high": 80.6
+      },
+      {
+        "date": "2026-11-24",
+        "weekday": "Tuesday",
+        "forecast_units": 65.0,
+        "low": 58.8,
+        "high": 72.0
+      }
+    ],
+    "backtest": {
+      "points": 15,
+      "metrics": {
+        "overall_mean": {
+          "wape": 0.1678,
+          "mae": 13.058
+        },
+        "trailing_7_mean": {
+          "wape": 0.1694,
+          "mae": 13.181
+        },
+        "weekday_mean": {
+          "wape": 0.0681,
+          "mae": 5.294
+        },
+        "weekday_shrunk": {
+          "wape": 0.0923,
+          "mae": 7.178
+        }
+      },
+      "baseline": "overall_mean",
+      "improvement_over_baseline": 0.5942,
+      "note": "WAPE = sum|error| / sum(actual) over rolling one-day-ahead forecasts using only earlier data."
+    },
+    "caveats": [
+      "Forecast units are demand estimates for the observed menu; they do not know about holidays, promotions, stock-outs or menu changes.",
+      "The interval is the empirical 10th-90th percentile of one-day-ahead backtest errors.",
+      "Only 29 trading days of history: weekday effects are estimated from 4-5 observations each."
+    ]
+  }
+}

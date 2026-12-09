@@ -1,0 +1,14 @@
+[
+  {"document_id": "pos-refunds", "document_version": "1.0", "source_title": "Cashier POS Guide", "tenant_scope": "global",
+   "module": "POS", "allowed_roles": ["cashier", "manager", "owner"], "sensitivity": "internal", "approval_status": "approved",
+   "content": "# POS Guide\n\n## Refunds\nTo issue a refund, open the order, tap Refund and choose the items. Refunds above 500 rupees need manager approval.\n\n## Billing\nTo split a bill tap Split and pick the number of guests."},
+  {"document_id": "owner-profit", "document_version": "1.0", "source_title": "Owner Reporting Guide", "tenant_scope": "tenant", "tenant_id": "t1",
+   "module": "Reporting", "allowed_roles": ["owner"], "sensitivity": "confidential", "approval_status": "approved",
+   "content": "# Owner reports\n\n## Profit report\nOwners can view the profit margin report under Reports then Profit. Profit margin is revenue minus cost of goods."},
+  {"document_id": "outlet-a", "document_version": "1.0", "source_title": "Outlet A Ops", "tenant_scope": "tenant", "tenant_id": "t1",
+   "module": "Operations", "allowed_roles": ["manager", "owner"], "outlet_scope": ["out_A"], "sensitivity": "internal", "approval_status": "approved",
+   "content": "# Outlet A\n\n## Closing checklist\nAt Outlet A lock the walk-in freezer and count the cash drawer twice."},
+  {"document_id": "loyalty-terms", "document_version": "1.0", "source_title": "Loyalty Terms", "tenant_scope": "global",
+   "module": "Public", "allowed_roles": ["customer", "cashier", "manager", "owner"], "sensitivity": "public", "approval_status": "approved",
+   "content": "# Loyalty terms\n\n## Expiry\nLoyalty points expire after twelve months of inactivity."}
+]

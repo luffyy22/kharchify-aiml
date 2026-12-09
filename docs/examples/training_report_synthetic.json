@@ -1,0 +1,78 @@
+{
+  "tenant_id": "tenant_demo",
+  "as_of": "2026-11-20T12:00:00+00:00",
+  "steps": [
+    {
+      "step": "data_quality",
+      "status": "ok",
+      "detail": {
+        "tenant_id": "tenant_demo",
+        "n_orders": 11180,
+        "n_customers_with_orders": 1200,
+        "n_customers_with_2plus_orders": 1023,
+        "history_days": 420.0229166666667,
+        "anonymous_order_share": 0.0,
+        "zero_amount_share": 0.0,
+        "fully_refunded_share": 0.010196779964221825,
+        "late_version_share": 0.020125223613595707,
+        "n_campaign_events": 2253,
+        "n_menu_items": 36,
+        "orphan_line_items": 0,
+        "issues": [],
+        "meets_descriptive_minimum": true,
+        "meets_predictive_target": true,
+        "data_freshness": "2026-11-21T10:05:00+00:00"
+      }
+    },
+    {
+      "step": "leakage_check",
+      "status": "ok",
+      "detail": {
+        "snapshot_fingerprint": "27f3c793ff55f397"
+      }
+    },
+    {
+      "step": "churn_h30",
+      "status": "trained",
+      "detail": {
+        "version": "churn_rule_202612071220",
+        "selected": "baseline_rule",
+        "test": {
+          "n": 5768,
+          "base_rate": 0.4594,
+          "roc_auc": 0.7591,
+          "pr_auc": 0.7729,
+          "brier": 0.198,
+          "log_loss": 0.5928,
+          "ece": 0.0748,
+          "lift_top_decile": 2.0897
+        },
+        "fairness_flags": [
+          "grp_cadence=slow_cadence: ROC-AUC 0.12 below overall",
+          "grp_cadence=unknown_cadence: mean prediction off by 0.15 from observed rate"
+        ],
+        "stability": {
+          "psi": 0.007,
+          "ks_statistic": 0.0323,
+          "mean_a": 0.4408,
+          "mean_b": 0.4465
+        },
+        "shadow": {
+          "passes": true,
+          "note": "No incumbent model; sanity check only (finite, within [0,1])."
+        },
+        "stage": "staging"
+      }
+    },
+    {
+      "step": "response_propensity",
+      "status": "skipped_insufficient_data",
+      "detail": "response-propensity data gate not met: {'exposed': 561, 'responders': 34, 'required': {'exposed': 1000, 'responders': 50}}"
+    },
+    {
+      "step": "uplift_tlearner",
+      "status": "skipped_insufficient_data",
+      "detail": "uplift data gate not met (needs randomized holdout): {'treatment': 441, 'control': 435, 'required_each': 500}"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "affinity_backtest": {
+    "status": "ok",
+    "k": 5,
+    "customers_evaluated": 472,
+    "model": {
+      "recall": 0.3173,
+      "hit_rate": 0.7415,
+      "ndcg": 0.3262,
+      "catalogue_coverage": 1.0
+    },
+    "popularity_baseline": {
+      "recall": 0.1377,
+      "hit_rate": 0.4174,
+      "ndcg": 0.145,
+      "catalogue_coverage": 0.25
+    },
+    "beats_popularity_baseline": true,
+    "gate": "Acceptance requires beating the popularity baseline on a temporal holdout; otherwise serve the baseline."
+  },
+  "response_baselines": {
+    "status": "ok",
+    "test_rows": 169,
+    "base_rate": 0.071,
+    "random_baseline": {
+      "pr_auc": 0.0773,
+      "roc_auc": 0.4655,
+      "precision_at_top10pct": 0.125
+    },
+    "segment_baseline": {
+      "pr_auc": 0.0975,
+      "roc_auc": 0.548,
+      "precision_at_top10pct": 0.0
+    },
+    "model": "not trained: response-propensity data gate not met: {'exposed': 561, 'responders': 34, 'required': {'exposed': 1000, 'responders': 50}}"
+  },
+  "reward_replay": {
+    "status": "ok",
+    "hit_rate_at_k": {
+      "ranker": 0.8529,
+      "rule_only": 0.8529,
+      "random": 0.5
+    },
+    "k": 3,
+    "n": 34,
+    "ranker_beats_rule_baseline": false,
+    "caveat": "Replay on a logged policy (one offer per customer) cannot show causal benefit; run a randomized reward test before claiming improvement in production."
+  },
+  "reward_guardrail_simulation": {
+    "trials": 500,
+    "ineligible_returned": 0,
+    "mean_top1_cost": 88.51,
+    "passes": true
+  },
+  "kpis": {
+    "as_of": "2026-11-20T12:00:00+00:00",
+    "repeat_purchase_rate_30d": {
+      "status": "ok",
+      "cohort_customers": 170,
+      "eligible_customers": 170,
+      "repeat_customers": 115,
+      "repeat_purchase_rate": 0.6765,
+      "window_days": 30
+    },
+    "time_to_second_order": {
+      "status": "ok",
+      "cohort_customers": 170,
+      "with_second_order": 138,
+      "median_days": 12.73,
+      "mean_days": 18.13,
+      "note": "Right-censored: customers without a second order yet are excluded from the timing statistics."
+    },
+    "recommendation_acceptance": {
+      "status": "insufficient_data",
+      "note": "The platform has not supplied recommendation impression/selection events."
+    },
+    "model_coverage": {
+      "status": "ok",
+      "eligible_customers": 946,
+      "validly_scored": 868,
+      "coverage": 0.9175
+    },
+    "incremental_conversion_lift": {
+      "value": 0.0084,
+      "ci_low": -0.0555,
+      "ci_high": 0.0704
+    },
+    "incremental_contribution_margin": {
+      "value": -2.8088,
+      "ci_low": -39.957,
+      "ci_high": 34.0781
+    },
+    "at_risk_recovery": {
+      "status": "ok",
+      "at_risk_assigned": 136,
+      "design_validity": "valid_randomized",
+      "treatment_recovery_rate": 0.2763,
+      "treatment_n": 76,
+      "control_recovery_rate": 0.3167,
+      "control_n": 60,
+      "incremental_recovery": -0.0404
+    }
+  },
+  "insight_eval": {
+    "cases": 11,
+    "passed": 11,
+    "pass_rate": 1.0,
+    "grounded_answers": "4/4",
+    "failures": []
+  }
+}
