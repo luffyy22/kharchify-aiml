@@ -1,0 +1,24 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: {python-version: ["3.11", "3.12"]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "${{ matrix.python-version }}"}
+      - run: pip install -e ".[dev]"
+      - run: pytest -p no:warnings
+      - name: Schemas and OpenAPI must be up to date
+        run: |
+          python scripts/export_schemas.py
+          git diff --exit-code schemas docs/openapi.json
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t kharchify-ai-ml:ci .
+      - run: docker run --rm -d -p 8080:8080 --name svc kharchify-ai-ml:ci && sleep 5 && curl -fsS localhost:8080/health
