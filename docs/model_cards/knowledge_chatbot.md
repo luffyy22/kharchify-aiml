@@ -1,0 +1,9 @@
+# Model card: role-aware project knowledge chatbot
+
+**Design principle:** one chatbot, many knowledge sources, permission-scoped answers. Authorization is enforced by the service (policy + retrieval layer), **never** by the language model.
+**Retrieval:** hashing embedder (deterministic, dependency-free; swap for a semantic embedding model behind `Embedder`), metadata-filtered cosine search (filter applied before scoring), idf-weighted lexical rerank, minimum score 0.30, post-retrieval re-authorization against live permissions and current document status.
+**Answering:** extractive by default (every sentence is copied from an authorized chunk, with `[n]` citations to document/section/page); optional LLM composer paraphrases only sanitized authorized chunks and is sentence-level support-checked. Retrieved text is data: instruction-like sentences are removed; secrets are redacted.
+**Refusal behaviour:** no authorized source → one fixed message, identical for "restricted" and "does not exist"; policy and privacy requests refused; action requests get guidance plus a notice that actions run through platform workflows.
+**Conflicts:** only the latest approved version of a document is retrievable; two different approved documents giving different figures for the same topic are flagged as an unresolved conflict.
+**Evaluation:** 54 automated security/acceptance tests (`tests/test_chatbot.py`) + golden cases (`scripts/run_chat_eval.py`).
+**Limitations:** relevance with hashing embeddings is lexical-leaning (acceptable for SOP-style text; use a semantic embedder in production); no live data tools are implemented (the spec allows them only if explicitly allowed); docx/PDF parsing is left to the platform's upload pipeline (markdown/text/HTML supported here); language handling is permission-neutral but answers are in the source language unless the LLM composer is enabled.
