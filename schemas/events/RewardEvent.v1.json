@@ -1,0 +1,178 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "active": {
+      "default": true,
+      "title": "Active",
+      "type": "boolean"
+    },
+    "active_from": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Active From"
+    },
+    "active_to": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Active To"
+    },
+    "constraints": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Constraints",
+      "type": "object"
+    },
+    "cost_estimate": {
+      "minimum": 0,
+      "title": "Cost Estimate",
+      "type": "number"
+    },
+    "description": {
+      "default": "",
+      "title": "Description",
+      "type": "string"
+    },
+    "eligible_category_ids": {
+      "default": [],
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_\\-:.]+$",
+        "type": "string"
+      },
+      "title": "Eligible Category Ids",
+      "type": "array"
+    },
+    "eligible_item_ids": {
+      "default": [],
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_\\-:.]+$",
+        "type": "string"
+      },
+      "title": "Eligible Item Ids",
+      "type": "array"
+    },
+    "eligible_outlets": {
+      "default": [],
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_\\-:.]+$",
+        "type": "string"
+      },
+      "title": "Eligible Outlets",
+      "type": "array"
+    },
+    "event_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "idempotency_key": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_\\-:.]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Idempotency Key"
+    },
+    "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "received_at": {
+      "format": "date-time",
+      "title": "Received At",
+      "type": "string"
+    },
+    "reward_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Reward Id",
+      "type": "string"
+    },
+    "reward_type": {
+      "title": "Reward Type",
+      "type": "string"
+    },
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_system": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Source System",
+      "type": "string"
+    },
+    "stream": {
+      "const": "reward",
+      "title": "Stream",
+      "type": "string"
+    },
+    "tenant_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Tenant Id",
+      "type": "string"
+    },
+    "value_estimate": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Value Estimate"
+    }
+  },
+  "required": [
+    "event_id",
+    "schema_version",
+    "tenant_id",
+    "occurred_at",
+    "received_at",
+    "source_system",
+    "stream",
+    "reward_id",
+    "reward_type",
+    "cost_estimate"
+  ],
+  "title": "RewardEvent",
+  "type": "object"
+}

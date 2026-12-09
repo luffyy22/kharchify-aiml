@@ -1,0 +1,241 @@
+{
+  "$defs": {
+    "OrderLine": {
+      "additionalProperties": false,
+      "properties": {
+        "category_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_\\-:.]+$",
+          "title": "Category Id",
+          "type": "string"
+        },
+        "discount": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Discount",
+          "type": "number"
+        },
+        "item_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_\\-:.]+$",
+          "title": "Item Id",
+          "type": "string"
+        },
+        "line_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_\\-:.]+$",
+          "title": "Line Id",
+          "type": "string"
+        },
+        "modifiers": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Modifiers",
+          "type": "array"
+        },
+        "net_line_amount": {
+          "minimum": 0,
+          "title": "Net Line Amount",
+          "type": "number"
+        },
+        "quantity": {
+          "exclusiveMinimum": 0,
+          "title": "Quantity",
+          "type": "number"
+        }
+      },
+      "required": [
+        "line_id",
+        "item_id",
+        "category_id",
+        "quantity",
+        "net_line_amount"
+      ],
+      "title": "OrderLine",
+      "type": "object"
+    },
+    "OrderStatus": {
+      "enum": [
+        "open",
+        "completed",
+        "cancelled",
+        "partially_refunded",
+        "refunded"
+      ],
+      "title": "OrderStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Order header + lines. A later event with the same order_id supersedes earlier ones (e.g. refund).",
+  "properties": {
+    "channel": {
+      "title": "Channel",
+      "type": "string"
+    },
+    "completed_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Completed At"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "customer_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_\\-:.]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Customer Id"
+    },
+    "discount": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Discount",
+      "type": "number"
+    },
+    "event_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "gross_amount": {
+      "minimum": 0,
+      "title": "Gross Amount",
+      "type": "number"
+    },
+    "idempotency_key": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_\\-:.]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Idempotency Key"
+    },
+    "lines": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/OrderLine"
+      },
+      "title": "Lines",
+      "type": "array"
+    },
+    "net_amount": {
+      "minimum": 0,
+      "title": "Net Amount",
+      "type": "number"
+    },
+    "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "order_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Order Id",
+      "type": "string"
+    },
+    "outlet_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Outlet Id",
+      "type": "string"
+    },
+    "received_at": {
+      "format": "date-time",
+      "title": "Received At",
+      "type": "string"
+    },
+    "refund_amount": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Refund Amount",
+      "type": "number"
+    },
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_system": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Source System",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/OrderStatus"
+    },
+    "stream": {
+      "const": "order",
+      "title": "Stream",
+      "type": "string"
+    },
+    "tax": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Tax",
+      "type": "number"
+    },
+    "tenant_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Tenant Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "event_id",
+    "schema_version",
+    "tenant_id",
+    "occurred_at",
+    "received_at",
+    "source_system",
+    "stream",
+    "order_id",
+    "outlet_id",
+    "created_at",
+    "status",
+    "channel",
+    "gross_amount",
+    "net_amount"
+  ],
+  "title": "OrderEvent",
+  "type": "object"
+}

@@ -1,0 +1,148 @@
+{
+  "$defs": {
+    "RecommendationEventType": {
+      "enum": [
+        "shown",
+        "selected",
+        "accepted"
+      ],
+      "title": "RecommendationEventType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Impression/selection feedback supplied by the platform (needed for the recommendation-acceptance KPI).",
+  "properties": {
+    "customer_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Customer Id",
+      "type": "string"
+    },
+    "event_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "event_type": {
+      "$ref": "#/$defs/RecommendationEventType"
+    },
+    "idempotency_key": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_\\-:.]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Idempotency Key"
+    },
+    "kind": {
+      "enum": [
+        "reward",
+        "item",
+        "category"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "model_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model Version"
+    },
+    "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "outlet_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_\\-:.]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Outlet Id"
+    },
+    "received_at": {
+      "format": "date-time",
+      "title": "Received At",
+      "type": "string"
+    },
+    "recommendation_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Recommendation Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_system": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Source System",
+      "type": "string"
+    },
+    "stream": {
+      "const": "recommendation",
+      "title": "Stream",
+      "type": "string"
+    },
+    "target_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Target Id",
+      "type": "string"
+    },
+    "tenant_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Tenant Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "event_id",
+    "schema_version",
+    "tenant_id",
+    "occurred_at",
+    "received_at",
+    "source_system",
+    "stream",
+    "recommendation_id",
+    "customer_id",
+    "kind",
+    "target_id",
+    "event_type"
+  ],
+  "title": "RecommendationEvent",
+  "type": "object"
+}

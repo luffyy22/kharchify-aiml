@@ -1,0 +1,127 @@
+{
+  "additionalProperties": false,
+  "description": "Aggregated daily sales of one menu item at one outlet (no order or customer identity).\n\nUse when only an item-level export exists. `business_date` is the outlet-local trading date. A later event for the\nsame (outlet, date, item) supersedes earlier ones (corrections).",
+  "properties": {
+    "business_date": {
+      "format": "date",
+      "title": "Business Date",
+      "type": "string"
+    },
+    "category_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Category Id",
+      "type": "string"
+    },
+    "event_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "idempotency_key": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_\\-:.]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Idempotency Key"
+    },
+    "item_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Item Id",
+      "type": "string"
+    },
+    "net_amount": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Net Amount"
+    },
+    "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "outlet_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Outlet Id",
+      "type": "string"
+    },
+    "quantity": {
+      "exclusiveMinimum": 0,
+      "title": "Quantity",
+      "type": "number"
+    },
+    "received_at": {
+      "format": "date-time",
+      "title": "Received At",
+      "type": "string"
+    },
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_system": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Source System",
+      "type": "string"
+    },
+    "stream": {
+      "const": "item_sales_daily",
+      "title": "Stream",
+      "type": "string"
+    },
+    "tenant_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Tenant Id",
+      "type": "string"
+    },
+    "unit_price": {
+      "minimum": 0,
+      "title": "Unit Price",
+      "type": "number"
+    }
+  },
+  "required": [
+    "event_id",
+    "schema_version",
+    "tenant_id",
+    "occurred_at",
+    "received_at",
+    "source_system",
+    "stream",
+    "outlet_id",
+    "business_date",
+    "item_id",
+    "category_id",
+    "quantity",
+    "unit_price"
+  ],
+  "title": "ItemSalesDailyEvent",
+  "type": "object"
+}
