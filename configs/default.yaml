@@ -1,0 +1,134 @@
+# Non-secret thresholds, feature windows and environment settings.
+# Secrets (service tokens, LLM keys) come from environment variables, never from this file.
+features:
+  windows_days: [30, 90, 180]
+  count_fully_refunded_as_visit: false
+  max_data_staleness_hours: 72
+  snapshot_granularity_minutes: 60
+  active_lookback_days: 180
+
+segments:
+  min_orders_for_segmentation: 2
+  new_customer_days: 30
+  lapsed_days: 120
+  at_risk_days: 60
+  at_risk_min_days: 30
+  at_risk_gap_multiplier: 2.0
+  recovered_prior_gap_days: 120
+  recovered_window_days: 45
+  vip_spend_percentile: 0.80
+  vip_min_orders_180d: 4
+  discount_sensitive_share: 0.35
+  discount_sensitive_min_orders: 3
+  active_regular_orders_90d: 3
+
+churn:
+  supported_horizons: [14, 30, 60]
+  default_horizon_days: 30
+  band_medium_min: 0.30
+  band_high_min: 0.60
+  min_orders_to_score: 2
+  observation_step_days: 7
+  min_train_rows: 500
+  min_positives: 50
+  min_negatives: 50
+  min_improvement_over_baseline: 0.01   # PR-AUC gain required on the VALIDATION split; test split is only reported
+  embargo_days: null                    # null => horizon_days
+
+affinity:
+  half_life_days: 60
+  weight_customer: 0.5
+  weight_cooccurrence: 0.3
+  weight_popularity: 0.2
+  cf_min_orders: 5000                   # item-item CF only above this data volume
+  default_top_n: 10
+
+rewards:
+  prior_rate: 0.10
+  smoothing_k: 20
+  rate_scale_cap: 0.5
+  fatigue_exposures: 3
+  objective_cost_weight: {retention: 0.15, revenue: 0.25, margin: 0.50}
+  # segment -> reward_type -> prior suitability in [0,1]; unlisted combos use 0.5
+  segment_reward_prior:
+    New: {free_item: 0.8, points_multiplier: 0.6}
+    Promising: {points_multiplier: 0.7, free_item: 0.6}
+    Active Regular: {points_multiplier: 0.6, tier_bonus: 0.7}
+    High Value/VIP: {tier_bonus: 0.9, free_item: 0.7, cashback: 0.4}
+    At Risk: {discount_percent: 0.8, free_item: 0.7, cashback: 0.6}
+    Lapsed: {discount_percent: 0.85, free_item: 0.7}
+    Discount Sensitive: {discount_percent: 0.8, cashback: 0.6}
+    Recovered: {points_multiplier: 0.7, free_item: 0.6}
+
+campaigns:
+  min_arm_size: 200
+  min_exposed_for_propensity: 1000
+  min_responders_for_propensity: 50
+  uplift_min_arm_size: 500
+  uplift_min_top_bottom_gap: 0.02   # holdout uplift gap (top third - bottom third) required to serve
+  srm_p_threshold: 0.001
+  max_standardized_mean_diff: 0.10
+  default_margin_rate: 0.30
+  bootstrap_samples: 400
+  response_smoothing_k: 20
+
+api:
+  max_batch_size: 500
+  max_page_size: 200
+  rate_limit_per_minute: 600
+  supported_schema_versions: ["1.0"]
+  max_request_bytes: 2000000
+
+llm:
+  enabled: false                         # deterministic planner is used when false
+  model: claude-sonnet-5-5               # used only by the optional Anthropic adapter
+  max_question_chars: 500
+  min_sample_size: 30
+  allowed_roles: [owner, manager, analyst]
+  max_tool_calls: 3
+
+monitoring:
+  psi_warn: 0.10
+  psi_alert: 0.25
+  max_latency_ms_p95: 500
+  fairness_max_auc_gap: 0.10
+
+ingestion_quarantine_reject_share: 0.5   # reject >= 50% of a batch of >= min_batch events => quarantine the whole batch
+ingestion_quarantine_min_batch: 20
+inference_timeout_ms: 1500
+
+knowledge:
+  top_k: 6
+  max_context_chunks: 5
+  min_score: 0.30
+  chunk_words: 180
+  overlap_words: 30
+  max_question_chars: 1000
+  answer_cache_ttl_s: 300
+  max_claims_lifetime_s: 900
+  enforce_role_module_policy: true
+  # EXAMPLE role policy from spec section 19.4. Kharchify must finalise it; unknown roles are denied.
+  role_policy:
+    owner:     {modules: ["*"], max_sensitivity: confidential}   # restricted needs an explicit permission code
+    manager:   {modules: [POS, Orders, Menu, Staff, Reporting, Loyalty, Operations], max_sensitivity: internal}
+    cashier:   {modules: [POS, Loyalty], max_sensitivity: internal}
+    kitchen:   {modules: [Kitchen, Menu, Hygiene], max_sensitivity: internal}
+    marketing: {modules: [Marketing, CRM, Loyalty, Insights], max_sensitivity: internal}
+    support:   {modules: [Support, POS, CRM, Loyalty], max_sensitivity: internal}
+    customer:  {modules: [Public, Menu, Ordering, Loyalty], max_sensitivity: public}
+
+menu:                                   # item-level analytics from daily item sales (no customer identity needed)
+  window_days_default: 28
+  abc_a_share: 0.80                     # ABC classes by cumulative revenue share
+  abc_b_share: 0.95
+  trend_window_days: 7                  # last N days vs the N days before
+  trend_min_units: 10
+  trend_change_threshold: 0.30
+  trend_z: 2.0                          # Poisson-style z needed to call a change real
+  forecast_min_days: 21                 # observed days needed before any forecast is produced
+  forecast_min_train_days: 14
+  forecast_max_horizon: 14
+  forecast_min_improvement: 0.03        # a seasonal method must beat the overall-mean baseline by 3% WAPE
+  forecast_shrink_k: 2.0
+  item_forecast_min_days_sold: 10
+  min_days_for_weekday_pattern: 14
