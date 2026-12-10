@@ -1,0 +1,48 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "answer_id": {
+      "title": "Answer Id",
+      "type": "string"
+    },
+    "claims_token": {
+      "maxLength": 8000,
+      "minLength": 20,
+      "title": "Claims Token",
+      "type": "string"
+    },
+    "rating": {
+      "maximum": 5,
+      "minimum": 1,
+      "title": "Rating",
+      "type": "integer"
+    },
+    "request_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tenant_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Tenant Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "schema_version",
+    "tenant_id",
+    "answer_id",
+    "claims_token",
+    "rating"
+  ],
+  "title": "ChatFeedbackRequest",
+  "type": "object"
+}

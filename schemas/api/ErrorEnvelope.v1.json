@@ -1,0 +1,36 @@
+{
+  "properties": {
+    "errors": {
+      "default": [],
+      "items": {},
+      "title": "Errors",
+      "type": "array"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "request_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Request Id"
+    },
+    "status": {
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "message"
+  ],
+  "title": "ErrorEnvelope",
+  "type": "object"
+}

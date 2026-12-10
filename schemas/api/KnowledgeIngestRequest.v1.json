@@ -1,0 +1,237 @@
+{
+  "$defs": {
+    "ApprovalStatus": {
+      "enum": [
+        "draft",
+        "approved",
+        "retired"
+      ],
+      "title": "ApprovalStatus",
+      "type": "string"
+    },
+    "DocumentSubmission": {
+      "additionalProperties": false,
+      "description": "What the admin/main platform submits. Access metadata is mandatory (deny by default).",
+      "properties": {
+        "allowed_permission_codes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Permission Codes",
+          "type": "array"
+        },
+        "allowed_roles": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Allowed Roles",
+          "type": "array"
+        },
+        "allowed_user_groups": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed User Groups",
+          "type": "array"
+        },
+        "approval_status": {
+          "$ref": "#/$defs/ApprovalStatus"
+        },
+        "content": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content"
+        },
+        "content_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Ref"
+        },
+        "content_type": {
+          "default": "markdown",
+          "title": "Content Type",
+          "type": "string"
+        },
+        "document_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_\\-:.]+$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "document_version": {
+          "pattern": "^\\d+(\\.\\d+){0,2}$",
+          "title": "Document Version",
+          "type": "string"
+        },
+        "effective_from": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective From"
+        },
+        "effective_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective To"
+        },
+        "module": {
+          "maxLength": 60,
+          "minLength": 1,
+          "title": "Module",
+          "type": "string"
+        },
+        "outlet_scope": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Outlet Scope",
+          "type": "array"
+        },
+        "sensitivity": {
+          "$ref": "#/$defs/Sensitivity"
+        },
+        "source_title": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Source Title",
+          "type": "string"
+        },
+        "source_uri": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Uri"
+        },
+        "supersedes": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_\\-:.]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes"
+        },
+        "tenant_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_\\-:.]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tenant Id"
+        },
+        "tenant_scope": {
+          "pattern": "^(global|tenant)$",
+          "title": "Tenant Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "document_version",
+        "source_title",
+        "tenant_scope",
+        "module",
+        "allowed_roles",
+        "sensitivity",
+        "approval_status"
+      ],
+      "title": "DocumentSubmission",
+      "type": "object"
+    },
+    "Sensitivity": {
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "restricted"
+      ],
+      "title": "Sensitivity",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "document": {
+      "$ref": "#/$defs/DocumentSubmission"
+    },
+    "request_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tenant_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Tenant Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "schema_version",
+    "tenant_id",
+    "document"
+  ],
+  "title": "KnowledgeIngestRequest",
+  "type": "object"
+}

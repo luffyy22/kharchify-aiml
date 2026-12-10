@@ -1,0 +1,44 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "customer_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Customer Id",
+      "type": "string"
+    },
+    "reason": {
+      "maxLength": 200,
+      "minLength": 3,
+      "title": "Reason",
+      "type": "string"
+    },
+    "request_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tenant_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\-:.]+$",
+      "title": "Tenant Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "schema_version",
+    "tenant_id",
+    "customer_id",
+    "reason"
+  ],
+  "title": "PrivacyEraseRequest",
+  "type": "object"
+}
